@@ -1,0 +1,26 @@
+name: Verify Lockfile
+
+# Verifies that .github/workflows/actions.lock covers every action referenced by
+# a workflow and that each locked commit still matches its upstream ref. Run
+# `gh actions-lock` locally to update the lockfile after changing any `uses:`.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify actions.lock
+        uses: github/gh-actions-lock@verify/v0.5.1
